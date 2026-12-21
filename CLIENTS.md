@@ -1,10 +1,10 @@
 # Client installation / 客户端安装
 
-The directory includes marketplace entries for Codex, Claude Code, Cursor, and Grok. All share `plugins/pingpong-cli/.mcp.json` and the same three Skills. These are configuration artifacts, not evidence of completed client integration testing.
+The directory includes marketplace entries for Codex, Claude Code, Cursor, and Grok. All share `plugins/pingpong-cli/.mcp.json` and the same four read-only tool Skills plus a subscription integration knowledge Skill. These are configuration artifacts, not evidence of completed client integration testing.
 
 For standalone CLI installation and usage instead of the plugin path, see the [CLI guide](docs/cli.md).
 
-目录已包含四个客户端的 marketplace 入口，共享 MCP 和三个 Skills。清单齐全不代表各端已经完成安装、授权或真实查询验收。
+目录已包含四个客户端的 marketplace 入口，共享 MCP 和四个只读工具 Skills 与订阅集成指引 Skill。清单齐全不代表各端已经完成安装、授权或真实查询验收。
 
 **Before use / 使用前：** The bundled `.mcp.json` points to production. For sandbox use, replace its URL with the sandbox endpoint provided by your administrator; see [Environment configuration](SETUP.md#environments). Sandbox/test generated artifacts use different names; substitute the names from their manifests in the examples below. Do not publish internal test configuration.
 
@@ -69,9 +69,9 @@ Grok 根清单指向共享插件目录。已核对的布局不含插件级 `.gro
 
 ## Acceptance / 验收
 
-For each client, verify manifest loading, plugin enablement, MCP initialization, OAuth callback compatibility, three discovered tools, and an authorized read-only query. Missing tools and downstream API failures are distinct from plugin installation errors.
+For each client, verify manifest loading, plugin enablement, MCP initialization, OAuth callback compatibility, four discovered tools, and an authorized read-only query. Missing tools and downstream API failures are distinct from plugin installation errors.
 
-逐端验证：清单识别、插件启用、MCP 初始化、OAuth 回调兼容、三个工具发现、授权范围内只读查询。工具缺失与下游业务失败应分别排查。
+逐端验证：清单识别、插件启用、MCP 初始化、OAuth 回调兼容、四个工具发现、授权范围内只读查询。工具缺失与下游业务失败应分别排查。
 
 The current server accepts only HTTP localhost/127.0.0.1 OAuth callbacks. HTTPS callback clients require server-side changes. Browser CORS configuration is separate and does not remove this limitation.
 

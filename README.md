@@ -6,17 +6,19 @@ Agent Skills for MCP or the PingPong CLI.
 
 | Plugin | Connectors | Type | Description |
 | --- | --- | --- | --- |
-| [pingpong-cli](./plugins/pingpong-cli) | MCP + CLI | Query / Reference | Three read-only Skills for account balances, balance movements, and transaction history. The plugin includes an MCP connection; the CLI is installed separately. |
+| [pingpong-cli](./plugins/pingpong-cli) | MCP + CLI | Query / Reference | Four read-only Skills for account balance summaries, balances, balance movements, and transaction history, plus a subscription integration knowledge Skill. The plugin includes an MCP connection; the CLI is installed separately. |
 
 ### pingpong-cli — Billing Skills
 
-All three tools belong to the business scope `reconciliation.read`.
+All four read-only tools belong to the business scope `reconciliation.read`.
 
 | Skill | MCP tool | Scope | Description |
 | --- | --- | --- | --- |
+| [list-account-balance-summary](./plugins/pingpong-cli/skills/list-account-balance-summary/SKILL.md) | `list_account_balance_summary` | `reconciliation.read` | Query aggregated account balances by source and currency. |
 | [list-account-balances](./plugins/pingpong-cli/skills/list-account-balances/SKILL.md) | `list_account_balances` | `reconciliation.read` | Query current account balances, with optional currency and funding-account filters. |
 | [list-balance-movements](./plugins/pingpong-cli/skills/list-balance-movements/SKILL.md) | `list_balance_movements` | `reconciliation.read` | Trace balance movements for an order or a defined time range. |
 | [list-transaction-history](./plugins/pingpong-cli/skills/list-transaction-history/SKILL.md) | `list_transaction_history` | `reconciliation.read` | Query transactions by business source, order, or time range. |
+| [pingpong-subscription-integration](./plugins/pingpong-cli/skills/pingpong-subscription-integration/SKILL.md) | — | knowledge Skill | Integrate PingPong Subscription into merchant applications using verified PingPong APIs. |
 
 Each Skill includes input constraints, execution steps, result interpretation, and troubleshooting. Business parameters use snake_case, such as `page_no`, `page_size`, and `order_id`.
 
@@ -87,7 +89,7 @@ Check your installed client's `grok plugin --help` and review the plugin source 
 
 ### Other agents and Skills-only installation
 
-For agents that support local Skill imports, use the three folders under `plugins/pingpong-cli/skills/` and configure an authenticated connector separately. No one-command Skills-only installer has been validated for this repository.
+For agents that support local Skill imports, use the four read-only tool Skill folders under `plugins/pingpong-cli/skills/` and configure an authenticated connector separately. No one-command Skills-only installer has been validated for this repository.
 
 See [Client installation and verification](CLIENTS.md) for platform-specific setup and acceptance checks.
 
@@ -127,13 +129,20 @@ See the [CLI guide](./docs/cli.md) for installation, sign-in, environment select
 
 ## Updating and removing
 
-For a published Git marketplace, refresh the source and follow the client's plugin-update prompts:
+After a content update (for example, the new `list-account-balance-summary` and `pingpong-subscription-integration` Skills), refresh a published Git marketplace as follows:
 
 ```sh
 codex plugin marketplace upgrade pingpong-marketplace
 ```
 
-Start a new session after updating. To remove the plugin and marketplace:
+If the plugin version is unchanged (`0.1.1`), the client may keep its cached plugin, so remove and re-add it:
+
+```sh
+codex plugin remove pingpong-cli@pingpong-marketplace
+codex plugin add pingpong-cli@pingpong-marketplace
+```
+
+Start a new session and confirm all five Skills are visible in `/mcp`: `list-account-balance-summary`, `list-account-balances`, `list-balance-movements`, `list-transaction-history`, and `pingpong-subscription-integration`. Refreshing the marketplace alone does not update an already-open session. To remove the plugin and marketplace:
 
 ```sh
 codex plugin remove pingpong-cli@pingpong-marketplace

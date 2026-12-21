@@ -29,7 +29,7 @@ codex plugin marketplace add "$PWD"
 codex plugin add pingpong-cli@pingpong-marketplace
 ```
 
-Complete OAuth and start a new session. Check `/mcp`, discover the three tools, and then run an authorized query. Installing the package does not prove remote authentication or business success.
+Complete OAuth and start a new session. Check `/mcp`, discover the four tools, and then run an authorized query. Installing the package does not prove remote authentication or business success.
 
 ## Authorization
 
@@ -59,9 +59,11 @@ plugins/pingpong-cli/
   .cursor-plugin/plugin.json
   .mcp.json
   skills/
+    list-account-balance-summary/SKILL.md
     list-account-balances/SKILL.md
     list-balance-movements/SKILL.md
     list-transaction-history/SKILL.md
+    pingpong-subscription-integration/
 README.md
 README.zh-CN.md
 SETUP.md

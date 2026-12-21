@@ -4,7 +4,7 @@
 
 用于查询 PingPong 账户数据的 MCP 工具与 Agent Skills。
 
-当前插件包含远程 MCP 连接和三个只读工具 Skill（账户余额、余额流水、交易流水）。不安装 PingPong CLI，不提供付款、出款、换汇执行或发卡工作流。
+当前插件包含远程 MCP 连接和四个只读工具 Skill（账户余额汇总、账户余额、余额流水、交易流水），外加订阅集成指引 Skill。不安装 PingPong CLI，不提供付款、出款、换汇执行或发卡工作流。
 
 [MCP 配置](plugins/pingpong-cli/.mcp.json) 默认连接生产环境 `https://mcp.pingpongx.com/mcp`，安装后完成生产环境 OAuth 授权即可使用。如需沙箱，请先将地址替换为管理员提供的沙箱 MCP 端点。环境地址与配置步骤见 [环境配置](SETUP.md#environments)。
 
@@ -12,7 +12,7 @@
 
 | 插件 | 连接器 | 类型 | 说明 |
 | --- | --- | --- | --- |
-| `pingpong-cli` | MCP | 工具调用指引 | 面向 Codex、Claude Code、Cursor、Grok 打包的三个账户只读查询 |
+| `pingpong-cli` | MCP | 工具调用指引 | 面向 Codex、Claude Code、Cursor、Grok 打包的四个账户只读查询与订阅集成指引 |
 
 目前没有独立的开发集成插件、文档搜索 MCP 或通用财务工作流插件。
 
@@ -20,9 +20,11 @@
 
 | 打包后的 Skill | MCP 工具 | 用途 |
 | --- | --- | --- |
+| `list-account-balance-summary` | `list_account_balance_summary` | 查询账户余额汇总 |
 | `list-account-balances` | `list_account_balances` | 查询账户余额 |
 | `list-balance-movements` | `list_balance_movements` | 查询余额流水 |
 | `list-transaction-history` | `list_transaction_history` | 查询交易流水 |
+| `pingpong-subscription-integration` | —（知识类 Skill） | 订阅集成指引 |
 
 业务参数采用 snake_case，例如 `page_no`、`page_size`。查询前查看服务端工具定义和 Skill 说明。Skill 提供调用指引，不注册账号、不签发 token，也不授予权限。
 
@@ -92,13 +94,20 @@ CLI 的安装、登录、环境选择与排障见 [CLI 使用指南](./docs/cli.
 
 ## 更新与卸载
 
-发布者修改打包内容时应同步提升插件版本。通过 Git 安装的用户可刷新已登记的 marketplace：
+内容升级（如新增 `list-account-balance-summary` 与 `pingpong-subscription-integration`）后，通过 Git 安装的用户按以下步骤刷新：
 
 ```sh
 codex plugin marketplace upgrade pingpong-marketplace
 ```
 
-刷新后检查已安装插件版本，按客户端提示更新插件。插件变更后开启新会话；仅刷新 marketplace 不代表旧会话已加载最新工具。
+若插件版本号未变（仍为 `0.1.1`），客户端可能保留旧缓存插件，需先卸载再重装：
+
+```sh
+codex plugin remove pingpong-cli@pingpong-marketplace
+codex plugin add pingpong-cli@pingpong-marketplace
+```
+
+重装后开启新会话，在 `/mcp` 中确认可见 5 个 Skill：`list-account-balance-summary`、`list-account-balances`、`list-balance-movements`、`list-transaction-history`、`pingpong-subscription-integration`。仅刷新 marketplace 不代表旧会话已加载最新工具。
 
 卸载正式插件及 marketplace 注册：
 
@@ -124,9 +133,11 @@ plugins/pingpong-cli/
   .cursor-plugin/plugin.json
   .mcp.json
   skills/
+    list-account-balance-summary/SKILL.md
     list-account-balances/SKILL.md
     list-balance-movements/SKILL.md
     list-transaction-history/SKILL.md
+    pingpong-subscription-integration/
 README.md
 README.zh-CN.md
 SETUP.md

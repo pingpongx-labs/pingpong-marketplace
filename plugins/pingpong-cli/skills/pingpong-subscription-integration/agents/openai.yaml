@@ -1,0 +1,4 @@
+interface:
+  display_name: PingPong Subscription Integration
+  short_description: Integrate PingPong subscription creation, cancellation and upgrades
+  default_prompt: Help me integrate PingPong Subscription using verified PingPong APIs and safe lifecycle handling.
