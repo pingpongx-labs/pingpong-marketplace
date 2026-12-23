@@ -1,18 +1,18 @@
 {
   "name": "pingpong-marketplace",
   "owner": {
-    "name": "PingPong"
+    "name": "PingPong",
+    "email": "chenhf1@pingpongx.com"
   },
   "metadata": {
-    "description": "Read-only PingPong account tools for cursor."
+    "description": "Read-only PingPong account tools for cursor.",
+    "version": "0.1.0"
   },
   "plugins": [
     {
       "name": "pingpong-cli",
       "source": "./plugins/pingpong-cli",
-      "author": {
-        "name": "PingPong"
-      }
+      "description": "Query PingPong account data with four read-only MCP tools, plus subscription integration guidance."
     }
   ]
 }

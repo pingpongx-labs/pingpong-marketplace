@@ -1,9 +1,13 @@
 {
   "name": "pingpong-cli",
+  "displayName": "PingPong CLI",
   "version": "0.1.1",
   "description": "Query PingPong account data with four read-only MCP tools, plus subscription integration guidance.",
   "author": {
-    "name": "PingPong"
+    "name": "PingPong",
+    "email": "chenhf1@pingpongx.com"
   },
-  "displayName": "PingPong CLI"
+  "license": "Apache-2.0",
+  "keywords": ["pingpong", "payment", "billing", "mcp", "account-balances", "transactions"],
+  "logo": "assets/logo.png"
 }
