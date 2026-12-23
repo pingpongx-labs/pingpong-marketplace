@@ -5,14 +5,14 @@
     "email": "chenhf1@pingpongx.com"
   },
   "metadata": {
-    "description": "Read-only PingPong account tools for cursor.",
+    "description": "PingPong payment suite covering account balances, balance movements, and transaction history.",
     "version": "0.1.0"
   },
   "plugins": [
     {
       "name": "pingpong-cli",
       "source": "./plugins/pingpong-cli",
-      "description": "Query PingPong account data with four read-only MCP tools, plus subscription integration guidance."
+      "description": "PingPong payment suite: query account balances, balance movements, and transaction history."
     }
   ]
 }

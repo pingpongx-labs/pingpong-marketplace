@@ -2,7 +2,7 @@
   "name": "pingpong-cli",
   "displayName": "PingPong CLI",
   "version": "0.1.1",
-  "description": "Query PingPong account data with four read-only MCP tools, plus subscription integration guidance.",
+  "description": "PingPong payment suite: query account balances, balance movements, and transaction history.",
   "author": {
     "name": "PingPong",
     "email": "chenhf1@pingpongx.com"
