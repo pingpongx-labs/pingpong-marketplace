@@ -41,13 +41,13 @@ This path uses `.claude-plugin/marketplace.json` and the plugin's `.claude-plugi
 
 ## Cursor
 
-After the repository is published, open Cursor Settings → Plugins and use Import under Team Marketplaces with the actual repository URL, if this entry is available to your account. Install `pingpong-cli`, enable its MCP connection, and follow the authentication prompt. Team/admin policies may restrict this flow.
+After the repository is published, open Cursor Settings → Plugins and use Import under Team Marketplaces with the actual repository URL, if this entry is available to your account. Install `pingpong-cli`, enable its MCP connection, and follow the authentication prompt. Team/admin policies may restrict this flow. Public listing is submitted at cursor.com/marketplace/publish.
 
-仓库发布后，在 Cursor Settings → Plugins 中，通过 Team Marketplaces 的 Import 填写真实仓库地址，安装并启用插件。入口和组织权限以实际客户端为准。目前没有上架官方市场，也不承诺该 UI 支持导入本地目录。
+仓库发布后，在 Cursor Settings → Plugins 中，通过 Team Marketplaces 的 Import 填写真实仓库地址，安装并启用插件。入口和组织权限以实际客户端为准。官方市场上架入口为 cursor.com/marketplace/publish，目前尚未提交申请，也不承诺该 UI 支持导入本地目录。
 
-Cursor reads `.cursor-plugin/marketplace.json` and the plugin's `.cursor-plugin/plugin.json`. Default desktop dynamic registration may include HTTPS callbacks, which the current PingPong authorization server rejects. Adding the manifest does not fix this restriction.
+Cursor reads `.cursor-plugin/marketplace.json` and the plugin's `.cursor-plugin/plugin.json`. The PingPong authorization server now allows Cursor's loopback and `www.cursor.com` HTTPS callbacks plus the legacy `cursor://` native callback; end-to-end client verification is still pending.
 
-Cursor 使用自己的根 marketplace 和插件清单。桌面默认动态注册也可能提交 HTTPS 回调，当前服务器会拒绝；新增清单不改变此限制。
+Cursor 使用自己的根 marketplace 和插件清单。PingPong 服务端已放行 Cursor 的 loopback 与 `www.cursor.com` HTTPS 回调及旧版 `cursor://` 原生回调，端到端客户端联调待验证。
 
 ## Grok
 
