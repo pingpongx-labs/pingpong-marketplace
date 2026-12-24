@@ -5,14 +5,14 @@
     "email": "chenhf1@pingpongx.com"
   },
   "metadata": {
-    "description": "PingPong payment suite covering account balances, balance movements, and transaction history.",
+    "description": "PingPong payment suite",
     "version": "0.1.0"
   },
   "plugins": [
     {
       "name": "pingpong-cli",
       "source": "./plugins/pingpong-cli",
-      "description": "PingPong payment suite: query account balances, balance movements, and transaction history."
+      "description": "PingPong payment suite"
     }
   ]
 }

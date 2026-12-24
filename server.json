@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.pingpongx-labs/pingpong-mcp",
+  "title": "PingPong MCP",
+  "description": "Query PingPong account balances, balance movements, and transaction history.",
+  "version": "1.0.0",
+  "websiteUrl": "https://github.com/pingpongx-labs/pingpong-marketplace",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.pingpongx.com/mcp"
+    }
+  ]
+}
