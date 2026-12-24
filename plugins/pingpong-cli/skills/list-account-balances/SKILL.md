@@ -3,7 +3,7 @@ name: list-account-balances
 description: "Query PingPong account balances by currency or funding account. Use for current balance lookups by currency or funding account."
 ---
 
-Use this plugin's configured pingpong-cli MCP connection. If the endpoint is not a PingPong production or approved sandbox endpoint, ask the maintainer before querying. Do not silently change connectors or environments.
+Use this plugin's configured PingPong MCP connection. If the endpoint is not a PingPong production or approved sandbox endpoint, ask the maintainer before querying. Do not silently change connectors or environments.
 
 
 # Account balances

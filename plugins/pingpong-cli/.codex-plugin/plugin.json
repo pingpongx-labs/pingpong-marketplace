@@ -5,7 +5,7 @@
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
-    "displayName": "PingPong CLI",
+    "displayName": "PingPong",
     "shortDescription": "Read-only PingPong account queries via MCP.",
     "category": "Finance",
     "capabilities": [

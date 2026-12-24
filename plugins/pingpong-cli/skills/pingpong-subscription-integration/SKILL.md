@@ -3,7 +3,7 @@ name: pingpong-subscription-integration
 description: Integrate PingPong Subscription into merchant applications using verified PingPong APIs. Use when a developer or Coding Agent needs to create, cancel, query, upgrade, recover, test, or synchronize PingPong subscriptions. Do not infer unsupported PingPong capabilities from Stripe or other providers.
 ---
 
-Use this plugin's configured pingpong-cli MCP connection. If the endpoint is not a PingPong production or approved sandbox endpoint, ask the maintainer before querying. Do not silently change connectors or environments.
+Use this plugin's configured PingPong MCP connection. If the endpoint is not a PingPong production or approved sandbox endpoint, ask the maintainer before querying. Do not silently change connectors or environments.
 
 
 

@@ -1,8 +1,22 @@
 {
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
     "PingPong": {
-      "type": "http",
-      "url": "https://mcp.pingpongx.com/mcp"
+      "type": "streamable-http",
+      "url": "https://mcp.pingpongx.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://mcp.pingpongx.com/platform-mcp/oauth/authorize",
+            "tokenUrl": "https://mcp.pingpongx.com/platform-mcp/oauth/token",
+            "registrationUrl": "https://mcp.pingpongx.com/platform-mcp/oauth/register",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
     }
   }
 }

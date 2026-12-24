@@ -3,7 +3,7 @@ name: list-balance-movements
 description: "Query PingPong balance movements for an order or a bounded time range. Use to trace changes in a funding account balance; this is not a trade-status query."
 ---
 
-Use this plugin's configured pingpong-cli MCP connection. If the endpoint is not a PingPong production or approved sandbox endpoint, ask the maintainer before querying. Do not silently change connectors or environments.
+Use this plugin's configured PingPong MCP connection. If the endpoint is not a PingPong production or approved sandbox endpoint, ask the maintainer before querying. Do not silently change connectors or environments.
 
 
 # Balance movements

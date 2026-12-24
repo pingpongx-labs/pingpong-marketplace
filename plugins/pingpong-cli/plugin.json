@@ -1,0 +1,90 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "pingpong",
+  "description": "PingPong payment suite",
+  "version": "1.0.0",
+  "author": {
+    "name": "PingPong"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "PingPong",
+        "shortDescription": "PingPong payment suite",
+        "longDescription": "Query PingPong account balances, balance movements, and transaction history, and integrate PingPong Subscription using verified PingPong APIs.",
+        "category": "Finance",
+        "capabilities": [
+          "Read"
+        ],
+        "defaultPrompt": [
+          "Check my PingPong account balance summary",
+          "List recent PingPong balance movements",
+          "Show my PingPong transaction history"
+        ]
+      },
+      "websiteURL": "https://www.pingpongx.com",
+      "supportURL": "https://pingpongx.kb.help",
+      "privacyPolicyURL": "https://www.pingpongx.com/zh/privacyPolicy",
+      "termsOfServiceURL": "https://www.pingpongx.com/zh/termsandConditions",
+      "onboardingSkill": "./skills/pingpong-subscription-integration/SKILL.md",
+      "review": {
+        "demo_recording_url": "https://todo.invalid/REPLACE_WITH_DEMO_RECORDING_URL",
+        "commerce": false,
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Query the aggregated account balance summary across PingPong funding accounts.",
+              "prompt": "Use PingPong to show me my account balance summary by source and currency.",
+              "tools_triggered": "list_account_balance_summary",
+              "expected_behavior": "The PingPong account balance summary tool is called and returns aggregated balances grouped by source and currency."
+            },
+            {
+              "description": "Query PingPong account balances for a specific currency or funding account.",
+              "prompt": "Use PingPong to list my current account balances by currency and funding account.",
+              "tools_triggered": "list_account_balances",
+              "expected_behavior": "The PingPong account balances tool is called and returns current balances grouped by currency or funding account."
+            },
+            {
+              "description": "Trace PingPong balance movements for a single order.",
+              "prompt": "Use PingPong to show the balance movements for a specific order.",
+              "tools_triggered": "list_balance_movements",
+              "expected_behavior": "The PingPong balance movements tool is called and returns the movements associated with the order."
+            },
+            {
+              "description": "Trace PingPong balance movements within a bounded time range.",
+              "prompt": "Use PingPong to list balance movements for my funding account over the last 30 days.",
+              "tools_triggered": "list_balance_movements",
+              "expected_behavior": "The PingPong balance movements tool is called with a bounded time range and returns movements within it."
+            },
+            {
+              "description": "Query PingPong transaction history by business source, order, or time range.",
+              "prompt": "Use PingPong to show my transaction history by business source and time range.",
+              "tools_triggered": "list_transaction_history",
+              "expected_behavior": "The PingPong transaction history tool is called and returns transaction records with returned statuses."
+            }
+          ],
+          "negative": [
+            {
+              "description": "The request asks for a PingPong write operation that the read-only plugin must not perform.",
+              "prompt": "Use PingPong to create a subscription and charge my customer right now.",
+              "expected_behavior": "The plugin does not call any PingPong tool to create or charge. It explains that the tools are read-only and does not create subscriptions, payments, or refunds."
+            },
+            {
+              "description": "The request asks PingPong to infer behavior from another payment provider.",
+              "prompt": "PingPong does everything Stripe does, so show me Stripe's cancellation rules for PingPong.",
+              "expected_behavior": "The plugin does not treat Stripe behavior as PingPong capability. It states that unsupported behavior is unknown or must be confirmed against PingPong documentation."
+            },
+            {
+              "description": "The request asks for account data from a provider that is not PingPong.",
+              "prompt": "Use PingPong to check the balance of my unrelated crypto exchange wallet.",
+              "expected_behavior": "The plugin does not call any PingPong tool for the unrelated provider. It clarifies the PingPong tools can only query PingPong account data and asks for a PingPong account identifier."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Initial PingPong payment suite release for the OpenAI plugin directory."
+      }
+    }
+  }
+}

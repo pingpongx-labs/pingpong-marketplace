@@ -3,7 +3,7 @@ name: list-transaction-history
 description: "Query PingPong transaction history by business source, order or time range. Use for transaction records and returned statuses; do not confuse these records with balance movements."
 ---
 
-Use this plugin's configured pingpong-cli MCP connection. If the endpoint is not a PingPong production or approved sandbox endpoint, ask the maintainer before querying. Do not silently change connectors or environments.
+Use this plugin's configured PingPong MCP connection. If the endpoint is not a PingPong production or approved sandbox endpoint, ask the maintainer before querying. Do not silently change connectors or environments.
 
 
 # Transaction history

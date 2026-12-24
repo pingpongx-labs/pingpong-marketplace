@@ -3,7 +3,7 @@ name: list-account-balance-summary
 description: "Query aggregated PingPong account balances by source and currency. Use for summary balance lookups across funding accounts."
 ---
 
-Use this plugin's configured pingpong-cli MCP connection. If the endpoint is not a PingPong production or approved sandbox endpoint, ask the maintainer before querying. Do not silently change connectors or environments.
+Use this plugin's configured PingPong MCP connection. If the endpoint is not a PingPong production or approved sandbox endpoint, ask the maintainer before querying. Do not silently change connectors or environments.
 
 
 
