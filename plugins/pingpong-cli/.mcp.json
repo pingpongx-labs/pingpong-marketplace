@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "pingpong-cli": {
+    "PingPong": {
       "type": "http",
       "url": "https://mcp.pingpongx.com/mcp"
     }
